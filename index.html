@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>BFHL API Frontend</title>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+<body style="font-family: Arial, sans-serif; margin: 20px;">
+  <h2>🚀 BFHL API Frontend</h2>
+  
+  <label>Enter Array Input:</label><br>
+  <input id="dataInput" placeholder='["a","1","334","4","R","$"]' size="50" />
+  <button onclick="sendRequest()">Send</button>
+  
+  <h3>Response:</h3>
+  <pre id="output" style="background:#f4f4f4; padding:10px; border:1px solid #ccc;"></pre>
+
+  <script>
+    async function sendRequest() {
+      const rawInput = document.getElementById("dataInput").value;
+      let parsedInput;
+
+      try {
+        parsedInput = JSON.parse(rawInput);
+      } catch (err) {
+        document.getElementById("output").innerText = "❌ Invalid JSON input";
+        return;
+      }
+
+      try {
+        const response = await axios.post(
+          "https://bfhl-api.onrender.com/bfhl",  // 👈 Replace with your Render URL
+          { data: parsedInput },
+          { headers: { "Content-Type": "application/json" } }
+        );
+        document.getElementById("output").innerText = JSON.stringify(response.data, null, 2);
+      } catch (err) {
+        document.getElementById("output").innerText = "⚠️ API request failed: " + err;
+      }
+    }
+  </script>
+</body>
+</html>
